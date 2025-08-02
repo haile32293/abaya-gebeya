@@ -1,0 +1,137 @@
+{% extends "oscar/catalogue/index.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+    <!-- Modern Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 font-weight-bold mb-4">
+                        {% trans "Discover Elegant Abayas" %}
+                    </h1>
+                    <p class="lead mb-4">
+                        {% trans "Explore our curated collection of beautiful, modest fashion that combines traditional elegance with contemporary style." %}
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="{% url 'catalogue:index' %}" class="btn btn-primary btn-lg mr-3 mb-2">
+                            {% trans "Shop Now" %}
+                        </a>
+                        <a href="#featured-products" class="btn btn-outline-light btn-lg mb-2">
+                            {% trans "View Collection" %}
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-image-placeholder">
+                        <i class="fas fa-shopping-bag fa-8x text-white-50"></i>
+                        <p class="mt-3 text-white-50">{% trans "Beautiful Abaya Collection" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card p-4 bg-white rounded-lg shadow-sm h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shipping-fast fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="font-weight-bold">{% trans "Free Shipping" %}</h5>
+                        <p class="text-muted">{% trans "Free delivery on orders over $50" %}</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card p-4 bg-white rounded-lg shadow-sm h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-award fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="font-weight-bold">{% trans "Premium Quality" %}</h5>
+                        <p class="text-muted">{% trans "Carefully selected high-quality fabrics" %}</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card p-4 bg-white rounded-lg shadow-sm h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-undo fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="font-weight-bold">{% trans "Easy Returns" %}</h5>
+                        <p class="text-muted">{% trans "30-day hassle-free return policy" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured-products" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 font-weight-bold text-gradient">
+                        {% trans "Featured Products" %}
+                    </h2>
+                    <p class="lead text-muted">
+                        {% trans "Discover our most popular abayas" %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Original Oscar content will be inserted here -->
+            {{ block.super }}
+        </div>
+    </section>
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <style>
+        .hero-image-placeholder {
+            padding: 2rem;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+            border-color: var(--accent-color);
+        }
+        
+        .feature-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .hero-buttons .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-light {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.9);
+            background: transparent;
+        }
+        
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+{% endblock %}

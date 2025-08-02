@@ -3,11 +3,18 @@
 {% load i18n %}
 
 <nav class="{% block nav_classes %}navbar navbar-expand-lg navbar-dark bg-dark{% endblock %}">
-    {% block navbar_toggler %}
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    {% endblock %}
+    <div class="container">
+        {% block navbar_brand %}
+            <a class="navbar-brand" href="{% url 'catalogue:index' %}">
+                {% include 'oscar/partials/brand.html' %}
+            </a>
+        {% endblock %}
+        
+        {% block navbar_toggler %}
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        {% endblock %}
 
     {% block navbar_basket %}
         <a class="btn btn-secondary float-right btn-cart ml-auto d-inline-block d-md-none" href="{% url 'basket:summary' %}">
@@ -76,5 +83,6 @@
 
               </ul>
         </div>
+    </div>
     {% endblock %}
 </nav>
